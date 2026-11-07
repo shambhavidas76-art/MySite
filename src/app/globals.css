@@ -1,26 +1,103 @@
+/* Tailwind v4 */
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-bg: #0d060b;
+  --color-surface: #170b13;
+  --color-field: #23111f;
+  --color-field-hover: #2b1526;
+  --color-field-elevated: #33192e;
+  --color-ink: #ffffff;
+  --color-muted: #a69aa3;
+  --color-faint: #635760;
+  --color-accent: #ff488b;
+  --color-accent-ink: #000000;
+
+  --font-serif: "Source Serif 4", Georgia, Cambria, serif;
+  --font-display: "Young Serif", Georgia, serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+  background-color: #0d060b;
+  color: #ffffff;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: #0d060b;
+  color: #ffffff;
+  font-family: "Source Serif 4", Georgia, Cambria, serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4 {
+  font-family: "Young Serif", Georgia, serif;
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  color: #ffffff;
+}
+
+::selection {
+  background-color: #ff488b;
+  color: #000000;
+}
+
+/* Accessible focus styling */
+*:focus-visible {
+  outline: 2px solid #ff488b;
+  outline-offset: 3px;
+}
+
+/* Button contrast */
+.btn-primary {
+  background-color: #ffffff !important;
+  color: #000000 !important;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.15s ease-out, color 0.15s ease-out;
+}
+
+.btn-primary:hover {
+  background-color: #ff488b !important;
+  color: #000000 !important;
+}
+
+/* Motion choreography */
+@keyframes gentleReveal {
+  from {
+    opacity: 0.1;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .motion-step-1 { animation: gentleReveal 0.45s 0.04s cubic-bezier(0.16, 1, 0.3, 1) both; }
+  .motion-step-2 { animation: gentleReveal 0.45s 0.08s cubic-bezier(0.16, 1, 0.3, 1) both; }
+  .motion-step-3 { animation: gentleReveal 0.45s 0.12s cubic-bezier(0.16, 1, 0.3, 1) both; }
+  .motion-step-4 { animation: gentleReveal 0.45s 0.16s cubic-bezier(0.16, 1, 0.3, 1) both; }
+  .motion-step-5 { animation: gentleReveal 0.45s 0.20s cubic-bezier(0.16, 1, 0.3, 1) both; }
+  .motion-step-6 { animation: gentleReveal 0.45s 0.24s cubic-bezier(0.16, 1, 0.3, 1) both; }
+  .motion-step-7 { animation: gentleReveal 0.45s 0.28s cubic-bezier(0.16, 1, 0.3, 1) both; }
+  .motion-step-8 { animation: gentleReveal 0.45s 0.32s cubic-bezier(0.16, 1, 0.3, 1) both; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

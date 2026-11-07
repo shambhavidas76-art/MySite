@@ -1,0 +1,15 @@
+export const personal = {
+  name: "Shambhavi Das",
+  tagline: "Undergraduate Engineer | Building things, breaking things, learning why they broke",
+  college: "SRM University",
+  cgpa: "9.84",
+  sem1: "10.0",
+  sem2: "9.67",
+  email: "shambhavidas4326@gmail.com",
+  phone: "8860763741",
+  linkedin: "https://www.linkedin.com/in/shambhavi-d-ba56093a1/",
+  github: "https://github.com/shambhavidas76-art",
+  location: "India",
+  bio: "Undergraduate engineering student | Building things, breaking things, learning why they broke | Interested in software, systems, and problem-solving",
+  resumeFilename: "Shambhavi_Das_Resume.pdf",
+};

@@ -2,9 +2,9 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Shambhavi Das — Undergraduate Engineer & Systems Explorer",
+  title: "Shambhavi Das",
   description:
-    "Portfolio of Shambhavi Das, undergraduate engineering student at SRM University (9.84 CGPA). Building systems, natural language tooling, and full-stack applications.",
+    "Portfolio of Shambhavi Das, undergraduate engineering student at SRM University (9.84 CGPA). Building natural language tooling and full-stack applications.",
   keywords: [
     "Shambhavi Das",
     "SRM University",
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0d060b",
+  themeColor: "#fff0f5",
   width: "device-width",
   initialScale: 1,
 };
@@ -49,7 +49,7 @@ export default function RootLayout({
           rel="stylesheet"
         />
       </head>
-      <body className="min-h-[100svh] bg-[#0d060b] text-white selection:bg-[#ff488b] selection:text-[#0d060b]">
+      <body className="min-h-[100svh] bg-[--color-bg] text-[--color-ink] selection:bg-[ff80ab] selection:text-[--color-ink] flex items-center justify-center">
         {children}
       </body>
     </html>

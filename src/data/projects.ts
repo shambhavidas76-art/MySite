@@ -1,17 +1,22 @@
 export interface Project {
+  id: string;
   name: string;
   tagline: string;
   description: string;
   tech: string[];
   github: string;
   year: string;
-  category: "AI & Systems" | "Tooling & Architecture" | "Foundations & DSA";
+  category:
+    | "AI & Systems"
+    | "Tooling & Architecture"
+    | "Foundations & DSA";
   featured: boolean;
   highlights: string[];
 }
 
 export const projects: Project[] = [
   {
+    id: "1",
     name: "Tone Sentiment Analyzer",
     tagline: "Granular linguistic polarity and tone classification",
     description:
@@ -28,6 +33,7 @@ export const projects: Project[] = [
     ],
   },
   {
+    id: "2",
     name: "NitroStack Exploration",
     tagline: "Full-stack framework internals for MCP and AI-native apps",
     description:
@@ -44,6 +50,7 @@ export const projects: Project[] = [
     ],
   },
   {
+    id: "3",
     name: "Nitro Template",
     tagline: "Interactive generative UI & widget scaffolding",
     description:
@@ -60,6 +67,7 @@ export const projects: Project[] = [
     ],
   },
   {
+    id: "4",
     name: "LeetCode & DSA Practice",
     tagline: "Rigorous algorithmic problem solving in modern C++",
     description:
@@ -76,6 +84,7 @@ export const projects: Project[] = [
     ],
   },
   {
+    id: "5",
     name: "OOPSBannerApp",
     tagline: "Object-oriented design patterns & banner engine in Java",
     description:
@@ -92,6 +101,7 @@ export const projects: Project[] = [
     ],
   },
   {
+    id: "6",
     name: "STEP Engineering Assignments",
     tagline: "Full-stack web services, relational schemas, and systems",
     description:

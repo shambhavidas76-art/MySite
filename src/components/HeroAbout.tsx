@@ -75,7 +75,7 @@ export function HeroAbout({ onOpenResume }: HeroAboutProps) {
 
               <p className="text-base sm:text-lg text-[var(--ink-muted)] leading-relaxed max-w-[56ch]">
                 I&apos;m <strong className="text-[var(--ink)] font-semibold">{personal.name}</strong>, an undergraduate engineering student at{" "}
-                <strong className="text-[var(--ink)] font-semibold">{personal.college}</strong> ({personal.cgpa} CGPA, 10.0 in Sem 1). Building things, breaking things, learning why they broke — at the intersection of modern C++, TypeScript, and developer protocols.
+                <strong className="text-[var(--ink)] font-semibold">{personal.college}</strong> ({personal.cgpa} CGPA, 10.0 in Sem 1). Building things, breaking things, learning why they broke — at the intersection of modern C++, TypeScript, Python, Java, JavaScript, Node, React, and developer protocols.
               </p>
             </div>
 

@@ -37,9 +37,6 @@ export function Footer() {
           </a>
         </div>
       </div>
-      <div className="mt-4 text-sm">
-        Photographs via Wikimedia Commons (CC0 and CC BY). Designed with quiet precision.
-      </div>
     </footer>
   );
 }

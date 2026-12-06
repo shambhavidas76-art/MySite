@@ -165,7 +165,7 @@ export function HeroAbout({ onOpenResume }: HeroAboutProps) {
                   PRIMARY STACK
                 </dt>
                 <dd className="font-display text-xl sm:text-2xl text-[var(--ink)] mt-1">
-                  C++ / TS
+                  C/C++, Python, Java, JavaScript, Node, React
                 </dd>
               </div>
             </dl>

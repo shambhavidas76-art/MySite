@@ -62,7 +62,7 @@ export function HeroAbout({ onOpenResume }: HeroAboutProps) {
 
             <div className="space-y-6 pt-2">
               <div className="font-mono-tech text-xs uppercase tracking-[0.1em] text-[var(--accent)]">
-                {"/// UNDERGRADUATE ENGINEER — Full Stack Developer — SYSTEMS, NLP & TOOLING"}
+                {"/// UNDERGRADUATE ENGINEER — Full Stack Developer"}
               </div>
 
 <h1

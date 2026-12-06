@@ -1,89 +1,150 @@
 "use client";
 
 import { useState } from "react";
+import { personal } from "@/data/personal";
 
-export function Navbar() {
+interface NavbarProps {
+  onOpenResume: () => void;
+}
+
+const NAV_ITEMS = [
+  { id: "about", code: "01", label: "About" },
+  { id: "work", code: "02", label: "Work" },
+  { id: "stack", code: "03", label: "Stack" },
+  { id: "academics", code: "04", label: "Academics" },
+  { id: "contact", code: "05", label: "Contact" },
+];
+
+export function Navbar({ onOpenResume }: NavbarProps) {
   const [copied, setCopied] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
 
-  const handleCopyEmail = () => {
-    navigator.clipboard.writeText("shambhavidas76@gmail.com");
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(personal.email);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2400);
+    } catch {
+      window.location.href = `mailto:${personal.email}`;
+    }
   };
 
   return (
-    <header
-      className="sticky top-0 z-40 bg-[--color-surface] px-6 sm:px-8 lg:px-12 py-4 border-b border-[--color-field-hover]"
-    >
-      <div className="max-w-6xl mx-auto flex items-center justify-between gap-4">
-        {/* Centered Name */}
+    <header className="sticky top-0 z-40 bg-[var(--paper)] border-b-2 border-[var(--ink)]">
+      <a href="#main-content" className="skip-link">
+        Skip to main content
+      </a>
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 h-16 flex items-center justify-between gap-4">
+        {/* Unit Mark */}
         <a
           href="#top"
-          className="group flex items-baseline gap-3 focus:outline-none"
+          className="flex items-center gap-3 group shrink-0"
         >
-          <span className="font-['Young_Serif',serif] text-2xl text-[--color-accent] group-hover:text-[--color-ink] transition-colors duration-150">
-            Shambhavi Das
+          <span className="inline-flex items-center justify-center w-8 h-8 bg-[var(--ink)] text-[var(--paper)] font-mono-tech text-xs font-bold group-hover:bg-[var(--accent)] transition-colors">
+            SD
+          </span>
+          <span className="flex flex-col leading-none">
+            <span className="font-mono-tech text-xs font-bold tracking-[0.08em] uppercase text-[var(--ink)]">
+              {personal.name}
+            </span>
+            <span className="font-mono-tech text-[10px] tracking-[0.08em] uppercase text-[var(--ink-muted)] mt-0.5">
+              REV 2.6 // {personal.college}
+            </span>
           </span>
         </a>
 
-        {/* Social Icons */}
-        <div className="flex items-center gap-4 text-sm">
-          {/* GitHub */}
-          <a
-            href="https://github.com/shambhavidas76-art"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group-hover:text-[--color-accent] transition-colors duration-150"
-          >
-            <svg
-              width="20"
-              height="20"
-              viewBox="0 0 24 24"
-              fill="currentColor"
-            >
-              <path
-                d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.575 0-.285-.013-1.566-.013-3.015 0-.198-.01-1.494-.01-2.989 0-4.956 3.193-8.227 6.918-8.227 4.795 0 8.19 3.192 8.19 8.227 0 1.46-.012 2.868-.012 3.054 0 4.904-3.193 8.192-6.918 8.192-4.793 0-8.233-3.192-8.233-8.227 0-3.208.413-5.63 1.105-7.337 1.794-1.105 3.503-3.736 3.938-5.166.232-.611.03-1.395-.013-2.035 0 0 .672-.002 3.006 1.14 2.298 1.406 5.881 3.89 7.548 5.168 2.334-1.258 4.363-3.077 5.518-5.306 1.063-1.195.857-2.592.5-3.472z"
-              />
-            </svg>
-          </a>
+        {/* Primary Desktop Navigation */}
+        <nav aria-label="Primary" className="hidden lg:flex items-center">
+          <ul className="flex items-center border-l border-[var(--ink)]">
+            {NAV_ITEMS.map((item) => (
+              <li key={item.id} className="border-r border-[var(--ink)]">
+                <a
+                  href={`#${item.id}`}
+                  className="font-mono-tech text-xs uppercase tracking-[0.08em] px-4 py-2.5 flex items-center gap-1.5 text-[var(--ink)] hover:bg-[var(--ink)] hover:text-[var(--paper)] transition-colors"
+                >
+                  <span className="text-[var(--accent)]">[{item.code}]</span>
+                  <span>{item.label}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
 
-          {/* LinkedIn */}
-          <a
-            href="https://www.linkedin.com/in/shambhavi-d-ba56093a1/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group-hover:text-[--color-accent] transition-colors duration-150"
+        {/* Actions */}
+        <div className="flex items-center gap-2 shrink-0">
+          <button
+            type="button"
+            onClick={onOpenResume}
+            className="font-mono-tech text-xs uppercase tracking-[0.08em] px-3.5 py-2 border border-[var(--ink)] bg-[var(--paper)] text-[var(--ink)] hover:bg-[var(--ink)] hover:text-[var(--paper)] transition-colors cursor-pointer min-h-[40px]"
           >
-            <svg
-              width="20"
-              height="20"
-              viewBox="0 0 24 24"
-              fill="currentColor"
-            >
-              <path
-                d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.853-3.037-1.852 0-2.136 1.445-2.136 2.933v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.854 3.37-1.854 4.014 0 4.905 2.282 4.905 5.125 0 2.887-1.783 4.397-4.417 4.397-1.195 0-1.966-.52-2.487-1.296l.001-.003M5.337 7h13.327c.321 0 .612.055.877.157l3.023 2.866C19.791 14.855 18.513 16 16.994 16S3.588 14.855 3.588 13c0-1.253.478-2.09 1.45-2.677l-1.254-1.255C5.03 5.163 5.042 5.055 5.337 5h1.815l.654-1.825c.178-.507.599-.907 1.23-.949 1.517-.116 2.75.796 2.75 2.316v5.718z"
-              />
-            </svg>
-          </a>
+            CV / PDF
+          </button>
 
-          {/* Email */}
-          <a
-            href="mailto:shambhavidas76@gmail.com"
-            className="group-hover:text-[--color-accent] transition-colors duration-150"
+          <button
+            type="button"
+            onClick={handleCopyEmail}
+            className="hidden sm:inline-flex items-center font-mono-tech text-xs uppercase tracking-[0.08em] px-3.5 py-2 bg-[var(--accent)] text-[var(--accent-ink)] hover:bg-[var(--ink)] transition-colors cursor-pointer min-h-[40px]"
           >
-            <svg
-              width="20"
-              height="20"
-              viewBox="0 0 24 24"
-              fill="currentColor"
-            >
-              <path
-                d="M22 0h-11l3 8h8l3-8H22v14H2v-14h11v14H2V0zm-7 18l-5-5 1.41-1.41L5 14.17l7.08-7.08L18 7l-7 7 1.37 1.38z"
-              />
-            </svg>
-          </a>
+            {copied ? "COPIED ✓" : "COPY EMAIL"}
+          </button>
+
+          <button
+            type="button"
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-nav-drawer"
+            aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
+            onClick={() => setMobileOpen((prev) => !prev)}
+            className="lg:hidden font-mono-tech text-xs uppercase tracking-[0.08em] px-3 py-2 border border-[var(--ink)] bg-[var(--paper-alt)] text-[var(--ink)] min-h-[40px] cursor-pointer"
+          >
+            {mobileOpen ? "CLOSE [X]" : "MENU [=]"}
+          </button>
         </div>
       </div>
+
+      {/* Screen-reader status announcement for email copy */}
+      <div role="status" aria-live="polite" className="visually-hidden">
+        {copied ? `Copied ${personal.email} to clipboard.` : ""}
+      </div>
+
+      {/* Mobile Drawer */}
+      {mobileOpen && (
+        <nav
+          id="mobile-nav-drawer"
+          aria-label="Mobile"
+          className="lg:hidden border-t border-[var(--ink)] bg-[var(--paper-alt)]"
+        >
+          <ul className="divide-y divide-[var(--ink)]">
+            {NAV_ITEMS.map((item) => (
+              <li key={item.id}>
+                <a
+                  href={`#${item.id}`}
+                  onClick={() => setMobileOpen(false)}
+                  className="font-mono-tech text-xs uppercase tracking-[0.08em] px-5 py-3.5 flex items-center justify-between text-[var(--ink)] hover:bg-[var(--ink)] hover:text-[var(--paper)] transition-colors"
+                >
+                  <span>
+                    <span className="text-[var(--accent)] mr-2">[{item.code}]</span>
+                    {item.label}
+                  </span>
+                  <span aria-hidden="true">→</span>
+                </a>
+              </li>
+            ))}
+            <li className="p-4 flex gap-2">
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileOpen(false);
+                  handleCopyEmail();
+                }}
+                className="w-full font-mono-tech text-xs uppercase tracking-[0.08em] px-4 py-3 bg-[var(--accent)] text-[var(--accent-ink)] cursor-pointer"
+              >
+                {copied ? "COPIED EMAIL ✓" : `COPY ${personal.email}`}
+              </button>
+            </li>
+          </ul>
+        </nav>
+      )}
     </header>
   );
 }

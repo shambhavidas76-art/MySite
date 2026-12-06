@@ -1,165 +1,204 @@
-/* Tailwind v4 */
 @import "tailwindcss";
 
 @theme {
-  --color-bg: #0a0a2e;
-  --color-surface: #1a1a4e;
-  --color-field: #161632;
-  --color-field-hover: #2a2a5a;
-  --color-field-elevated: #3d3d6a;
-  --color-ink: #e0e0f8;
-  --color-muted: #a85cf5;
-  --color-faint: #9b59b6;
-  --color-accent: #ff6b6b;
-  --color-accent-ink: #0d0d2a;
+  --color-paper: #F4F4F0;
+  --color-paper-alt: #EAE8E1;
+  --color-ink: #0B0B0B;
+  --color-ink-muted: #4A4A46;
+  --color-ink-faint: #6D6D67;
+  --color-accent: #D01717;
+  --color-accent-ink: #FFFFFF;
+}
+
+:root {
+  --paper: #F4F4F0;
+  --paper-alt: #EAE8E1;
+  --ink: #0B0B0B;
+  --ink-muted: #4A4A46;
+  --ink-faint: #6D6D67;
+  --accent: #D01717;
+  --accent-ink: #FFFFFF;
+  --font-display: "Archivo Black", "Helvetica Neue", Arial, sans-serif;
+  --font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+*,
+*::before,
+*::after {
+  border-radius: 0px;
 }
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 5rem;
-  background-color: #0a0a2e;
-  color: #e0e0f8;
+  scroll-padding-top: 5.5rem;
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
 }
 
 body {
-  background-color: #0a0a2e;
-  color: #e0e0f8;
-  font-family: "Source Serif 4", Georgia, Cambria, serif;
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
   font-size: 1rem;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
   overflow-x: hidden;
-  perspective: 1000px;
+  position: relative;
 }
 
-h1, h2, h3, h4 {
-  font-family: "Young Serif", Georgia, serif;
-  font-weight: 400;
-  line-height: 1.1;
-  letter-spacing: -0.015em;
-  color: #e0e0f8;
+/* Subtle mechanical paper grain across the root viewport */
+.blueprint-grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Architectural blueprint dot-matrix background for plates */
+.blueprint-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(11, 11, 11, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(11, 11, 11, 0.06) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.04em;
+  line-height: 0.9;
+  text-transform: uppercase;
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
 }
 
 ::selection {
-  background-color: #ff80ab;
-  color: #0a0a2e;
+  background-color: var(--accent);
+  color: var(--accent-ink);
 }
 
-/* Accessible focus styling */
+/* Accessible high-contrast focus ring */
 *:focus-visible {
-  outline: 2px solid #ff6b6b;
-  outline-offset: 3px;
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
-/* Button contrast */
-.btn-primary {
-  background-color: #ff6b6b !important;
-  color: #0a0a2e !important;
-  font-weight: 600;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  transition: background-color 0.15s ease-out, color 0.15s ease-out;
-  border: 2px solid #ff6b6b;
+/* Skip to content link */
+.skip-link {
+  position: fixed;
+  top: -100%;
+  left: 1rem;
+  z-index: 100;
+  background-color: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.75rem 1rem;
+  border: 2px solid var(--accent);
 }
 
-.btn-primary:hover {
-  background-color: #e91e63 !important;
-  color: #0a0a2e !important;
+.skip-link:focus {
+  top: 1rem;
 }
 
-/* Motion choreography */
-@keyframes gentleReveal {
-  from {
-    opacity: 0.1;
-    transform: translateY(8px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+/* Monochrome high-contrast halftone treatment for architectural plates */
+.plate-photo {
+  filter: grayscale(100%) contrast(1.18) brightness(0.98);
+  transition: filter 0.25s ease;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .motion-step-1 { animation: gentleReveal 0.45s 0.04s cubic-bezier(0.16, 1, 0.3, 1) both; }
-  .motion-step-2 { animation: gentleReveal 0.45s 0.08s cubic-bezier(0.16, 1, 0.3, 1) both; }
-  .motion-step-3 { animation: gentleReveal 0.45s 0.12s cubic-bezier(0.16, 1, 0.3, 1) both; }
-  .motion-step-4 { animation: gentleReveal 0.45s 0.16s cubic-bezier(0.16, 1, 0.3, 1) both; }
-  .motion-step-5 { animation: gentleReveal 0.45s 0.20s cubic-bezier(0.16, 1, 0.3, 1) both; }
-  .motion-step-6 { animation: gentleReveal 0.45s 0.24s cubic-bezier(0.16, 1, 0.3, 1) both; }
-  .motion-step-7 { animation: gentleReveal 0.45s 0.28s cubic-bezier(0.16, 1, 0.3, 1) both; }
-  .motion-step-8 { animation: gentleReveal 0.45s 0.32s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.group:hover .plate-photo {
+  filter: grayscale(100%) contrast(1.25) brightness(1.02);
 }
 
+/* Halftone dot overlay */
+.halftone-overlay {
+  background-image: radial-gradient(rgba(11, 11, 11, 0.22) 1px, transparent 1px);
+  background-size: 4px 4px;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+/* Native <dialog> modal scroll containment (Modern Web Guidance) */
+dialog:modal {
+  overscroll-behavior: contain;
+  margin: auto;
+  max-width: min(56rem, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2rem);
+  width: 100%;
+  border: 2px solid var(--ink);
+  background-color: var(--paper);
+  color: var(--ink);
+  padding: 0;
+}
+
+dialog::backdrop {
+  background-color: rgba(11, 11, 11, 0.72);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Visually hidden utility (accessible, not display:none) */
+.visually-hidden {
+  position: absolute;
+  clip-path: inset(50%);
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  white-space: nowrap;
+}
+
+/* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
   }
 }
 
-/* 3D background scene container */
-#threejs-canvas {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 0;
-}
-
-/* Reduced motion: disable 3D effects */
-@media (prefers-reduced-motion: reduce) {
-  #threejs-canvas {
-    display: none;
+/* Print stylesheet: when printing CV/Resume dialog, print cleanly */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
   }
-}
 
-/* Glassmorphism effect for cards */
-.glass-card {
-  background: rgba(10, 10, 46, 0.8);
-  backdrop-filter: blur(12px);
-  border: 1px rgba(255, 107, 107, 0.3);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
-}
+  .blueprint-grain,
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
 
-/* Interactive button ripple effect */
-.btn-ripple {
-  position: relative;
-  overflow: hidden;
-}
-
-.btn-ripple::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: radial-gradient(circle, rgba(255, 107, 107, 0.3) 0%, transparent 50%);
-  transform: scale(10) translateX(-100%) translateY(-100%);
-  opacity: 0;
-  transition: transform 0.5s, opacity 0.5s;
-}
-
-.btn-ripple:active::after {
-  transform: scale(1) translateX(0) translateY(0);
-  opacity: 1;
-  transition: 0s;
-}
-
-/* 3D tilt effect on hover */
-.tilt-container {
-  perspective: 1000px;
-}
-
-.tilt-element {
-  transition: transform 0.3s ease;
-}
-
-.tilt-container:hover .tilt-element {
-  transform: rotateX(10deg) rotateY(10deg);
+  dialog[open] {
+    position: static !important;
+    max-width: 100% !important;
+    max-height: none !important;
+    border: none !important;
+    overflow: visible !important;
+  }
 }

@@ -15,6 +15,7 @@ interface Project {
     | "AI & Systems"
     | "Tooling & Architecture"
     | "Foundations & DSA";
+  featured: boolean;
   highlights: string[];
 }
 
@@ -56,7 +57,7 @@ export function ProjectsSection() {
           My Projects
         </h2>
         <p className="text-base sm:text-lg text-[--color-muted] max-w-[58ch]">
-          Engineering projects exploring systems, tooling, and foundational implementations.
+          A curated collection of engineering projects exploring systems, tooling, and foundational implementations. From AI-powered NLP engines to interactive system-design simulators, each project demonstrates a commitment to clean code, optimal performance, and practical problem-solving.
         </p>
       </div>
 
@@ -64,9 +65,9 @@ export function ProjectsSection() {
         {projectList.map((project) => (
           <div
             key={project.name}
-            className="group rounded-2xl overflow-hidden bg-[--color-field-elevated] hover:bg-[--color-field] transition-colors duration-300 cursor-pointer motion-step-2"
+            className="group rounded-2xl overflow-hidden bg-[--color-field-elevated] hover:bg-[--color-field] transition-colors duration-300 cursor-pointer motion-step-2 border border-[--color-field-hover]"
           >
-            <div className="p-4 border-b border-[--color-field-hover] flex items-center justify-between">
+            <div className="p-4 flex items-center justify-between">
               <span className="text-sm font-medium text-[--color-muted]">{project.category}</span>
               <span className="text-xs text-[--color-faint]">{project.year}</span>
             </div>

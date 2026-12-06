@@ -68,7 +68,7 @@ export function HeroAbout({ onOpenResume }: HeroAboutProps) {
 <h1
                 id="hero-heading"
                 tabIndex={-1}
-                className="font-display text-[clamp(2.75rem,7.2vw,5.75rem)] text-[var(--accent)] leading-[0.88] tracking-[-0.04em] uppercase"
+                className="font-display text-[var(--ink)] text-[clamp(2.75rem,7.2vw,5.75rem)] leading-[0.88] tracking-[-0.04em] uppercase"
               >
                 He! It's me <span className="text-[var(--accent)] font-semibold">{personal.name}</span>
               </h1>
